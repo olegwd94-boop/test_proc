@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-schema
+      author: unitbean
+      changes:
+        - sqlFile:
+            path: changes/001-create-schema.sql
+            relativeToChangelogFile: true
+            splitStatements: true
+            stripComments: true
+
+  - changeSet:
+      id: 002-create-procedure
+      author: unitbean
+      changes:
+        - sqlFile:
+            path: changes/002-create-procedure.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+            stripComments: false
+
+  - changeSet:
+      id: 002b-procedure-comment
+      author: unitbean
+      changes:
+        - sql:
+            sql: >
+              COMMENT ON PROCEDURE sp_deduplicate_network_elements_and_log_stats() IS
+              'Удаляет дубли в network_element_records (6 полей) и обновляет daily_ingest_statistics за текущий день';
+
+  - changeSet:
+      id: 003-sample-data
+      author: unitbean
+      context: dev
+      changes:
+        - sqlFile:
+            path: changes/003-sample-data.sql
+            relativeToChangelogFile: true
+            splitStatements: true
+            stripComments: true
